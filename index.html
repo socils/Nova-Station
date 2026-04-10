@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Alonixz Cloud v4.5 | Professional Hub</title>
+    
+    <!-- Enlace al archivo de estilos que encaja -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Fuentes de alta fidelidad -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Scripts Core -->
+    <script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-database-compat.js"></script>
+</head>
+<body class="alonixz-theme">
+
+    <!-- Pantalla de Bienvenida Dinámica -->
+    <div id="loader" class="system-loader">
+        <div class="loader-content">
+            <div class="orbital-ring"></div>
+            <p class="loading-text">ALONIXZ CLOUD SYNC</p>
+        </div>
+    </div>
+
+    <!-- Navegación Superior -->
+    <header class="app-header">
+        <div class="brand">
+            <div class="brand-logo">A</div>
+            <div class="brand-info">
+                <span class="brand-title">ALONIXZ-GROUP</span>
+                <span class="brand-status">V3.5 STABLE</span>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button class="action-circle-btn" id="notif-btn">
+                <span class="notif-dot"></span>
+            </button>
+        </div>
+    </header>
+
+    <main class="main-layout">
+        
+        <!-- SECCIÓN: DASHBOARD (HOME) -->
+        <section id="view-home" class="view active">
+            <!-- Tarjeta de Perfil Resumida -->
+            <div class="profile-summary">
+                <div class="profile-info">
+                    <h2 id="greeting">Hola, Usuario</h2>
+                    <p class="user-role">Developer & Lead</p>
+                </div>
+                <div class="profile-rank">
+                    <span class="rank-label">RANGO</span>
+                    <span class="rank-value">PLATINUM</span>
+                </div>
+            </div>
+
+            <!-- Grid de Botones de Acción -->
+<h3 class="group-title">ACCIONES DEL SISTEMA</h3>
+<div class="actions-grid">
+    <!-- BASE DE DATOS (RESTRINGIDO) -->
+    <button class="btn-module" onclick="executeAction('database')">
+        <div class="btn-icon-area" style="opacity: 0.4;"><img src="proteger.png" alt="" style="width: 40px;"></div>
+        <div class="btn-text">
+            <span class="main-text" style="color: #777;">BASE DE DATOS</span>
+            <span class="sub-text">FALTA DE RANGO</span>
+        </div>
+    </button>
+
+    <!-- ALONIXZ CLOUD (ACTIVO) -->
+    <button class="btn-module" onclick="executeAction('cloud')">
+        <div class="btn-icon-area" style="color: var(--accent);"><img src="servidor-en-la-nube.png" alt="" style="width: 40px;"></div>
+        <div class="btn-text">
+            <span class="main-text">ALONIXZ CLOUD</span>
+            <span class="sub-text">Sincronización Activa</span>
+        </div>
+    </button>
+
+    <!-- CENTRO JUEGOS (ACTIVO) -->
+    <button class="btn-module" onclick="executeAction('games')">
+        <div class="btn-icon-area" style="color: #ffcc00;"><img src="elegir.png" alt="" style="width: 40px;"></div>
+        <div class="btn-text">
+            <span class="main-text">CENTRO JUEGOS</span>
+            <span class="sub-text">Acceso Concedido</span>
+        </div>
+    </button>
+
+    <!-- MIS PROYECTOS (RESTRINGIDO) -->
+    <button class="btn-module" onclick="executeAction('projects')">
+        <div class="btn-icon-area" style="opacity: 0.4;"><img src="proteger.png" alt="" style="width: 40px;"></div>
+        <div class="btn-text">
+            <span class="main-text" style="color: #777;">MIS PROYECTOS</span>
+            <span class="sub-text">FALTA DE RANGO</span>
+        </div>
+    </button>
+</div>
+
+            <!-- Panel de Estado -->
+            <div class="status-panel">
+                <div class="status-item">
+                    <span class="status-label">PING</span>
+                    <span class="status-value">15MS</span>
+                </div>
+                <div class="status-divider"></div>
+                <div class="status-item">
+                    <span class="status-label">MEMORIA</span>
+                    <span class="status-value">24%</span>
+                </div>
+                <div class="status-divider"></div>
+                <div class="status-item">
+                    <span class="status-label">VERSION</span>
+                    <span class="status-value">BETA 4</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: CHAT -->
+        <section id="view-chat" class="view">
+            <div class="chat-container">
+                <div class="chat-header">
+                    <h3>SALA GLOBAL</h3>
+                </div>
+                <div id="chat-messages" class="messages-scroll"></div>
+                <div class="chat-controls">
+                    <input type="text" id="chat-input" placeholder="ESCRIBE UN MENSAJE...">
+                    <button id="send-btn" class="send-trigger"><img src="enviar.png" alt="" style="width: 20px;"></button>
+                </div>
+            </div>
+        </section>
+
+<!-- SECCIÓN: PERFIL DETALLADO -->
+<section id="view-profile" class="view">
+    <div class="profile-detailed-card">
+        <!-- 1. PARTE SUPERIOR: AVATAR Y PORTADA -->
+        <div class="profile-cover">
+            <div class="avatar-large" id="avatar-display">A</div>
+        </div>
+
+        <div class="profile-body">
+            <!-- 2. IDENTIDAD -->
+            <div class="user-identity">
+                <h2 id="full-name-display">Cargando...</h2>
+                <span class="id-tag" id="uid-display">UID: NS-0000</span>
+            </div>
+            
+            <!-- 3. ESTADÍSTICAS (XP, NIVEL, RANGO) -->
+            <div class="profile-stats">
+                <div class="p-stat"><strong id="lvl-val">1</strong><span>NIVEL</span></div>
+                <div class="p-stat"><strong id="xp-val">0</strong><span>XP</span></div>
+                <div class="p-stat"><strong id="rank-val">EXPLORADOR</strong><span>RANGO</span></div>
+            </div>
+
+            <!-- 4. CONTENEDOR DINÁMICO (Aquí el JS decide qué mostrar) -->
+            <div id="profile-form-container" class="settings-form">
+                <!-- Se llenará automáticamente con el Formulario de Registro 
+                     O con el mensaje de "Ya tienes cuenta" -->
+            </div>
+        </div>
+    </div>
+</section>
+<section id="view-games" class="view">
+    <div class="profile-detailed-card">
+        <div class="profile-body">
+            <h2 style="color: var(--accent); margin-bottom: 20px; text-align: center;">🕹️ ESTACIÓN DE JUEGOS</h2>
+            
+            <div class="actions-grid" style="grid-template-columns: 1fr;">
+                <button class="btn-module" onclick="window.open('https://www.roblox.com', '_blank')" style="margin-bottom: 15px; border: 1px solid #00b0ff;">
+                    <div class="btn-icon-area"><img src="https://devforum-uploads.s3.dualstack.us-east-2.amazonaws.com/uploads/optimized/4X/7/3/e/73e99bc29b53d46c53a257709a18fe63361cce23_2_500x500.png" alt="" style="width: 40px;"></div>
+                    <div class="btn-text">
+                        <span class="main-text">ROBLOX</span>
+                        <span class="sub-text">Abrir Plataforma Multijugador</span>
+                    </div>
+                </button>
+
+                <button class="btn-module" onclick="window.open('https://www.minecraft.net', '_blank')" style="margin-bottom: 15px; border: 1px solid #4caf50;">
+                    <div class="btn-icon-area"><img src="https://www.clipartmax.com/png/full/232-2328919_minecraft-logo-icon-png-and-svg-download-minecraft-icon.png" alt="" style="width: 40px;"></div>
+                    <div class="btn-text">
+                        <span class="main-text">MINECRAFT</span>
+                        <span class="sub-text">Explora y Construye</span>
+                    </div>
+                </button>
+
+                <button class="btn-save-profile" onclick="navTo('home')" style="background: rgba(255,255,255,0.1); margin-top: 20px;">
+                    VOLVER AL INICIO
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+    </main>
+
+    <!-- Barra de Navegación Inferior (Mobile First) -->
+    <nav class="bottom-tab-bar">
+        <button class="tab-item active" onclick="navTo('home', this)">
+            <div class="tab-icon"><img src="pagina-de-inicio.png" alt=""style="width: 12px;"></div>
+            <span>INICIO</span>
+        </button>
+        <button class="tab-item" onclick="navTo('chat', this)">
+            <div class="tab-icon"><img src="chat.png" alt=""style="width: 12px;"></div>
+            <span>CHAT</span>
+        </button>
+        <button class="tab-item" onclick="navTo('profile', this)">
+            <div class="tab-icon"><img src="gente.png" alt=""style="width: 12px;"></div>
+            <span>PERFIL</span>
+        </button>
+    </nav>
+
+    <script src="app.js"></script>
+</body>
+</html>
